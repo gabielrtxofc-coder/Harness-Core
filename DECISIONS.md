@@ -3,6 +3,7 @@
 > **Fonte oficial** das decisões do Harness Core. Os demais documentos detalham, e em caso de conflito vale a decisão `Aceita` mais recente.
 > **Formato:** ID estável (`D-NNN`), status, contexto, decisão, justificativa, alternativas e consequências. Decisões substituídas não são apagadas: são marcadas `Substituída por D-XXX`. IDs **nunca** são renumerados.
 > **Ciclo de status:** `Proposta` → `Aceita` | `Rejeitada` → (`Substituída`). Governança em D-028.
+> **Hierarquia de autoridade (D-031):** este registro → [HARNESS_STANDARD.md](HARNESS_STANDARD.md) e demais documentos normativos → [documento de referência](research/PADRAO_PARA_CRIACAO_DE_HARNESSES.md) (conceitual, sem autoridade normativa sobre decisões aprovadas).
 
 ## Histórico do registro
 
@@ -10,6 +11,7 @@
 |---|---|---|
 | 2026-12-03 | 002 | D-001 a D-017 criadas como `Proposta`; questões Q-01 a Q-11 abertas |
 | 2026-12-03 | 003 | D-001 a D-017 revisadas e **aceitas**; Q-01 a Q-11 **resolvidas** (D-018 a D-028); D-001, D-010, D-015 e D-017 complementadas (ver nota "Revisão M003" em cada uma) |
+| 2026-12-03 | 004 → 005 | Missão 004 (planejamento da Fase 3) propôs D-029 a D-036; o proprietário as **aceitou** (D-031 com ajuste da hierarquia de autoridade) e autorizou a execução como Missão 005. D-019, D-020 e D-026 **substituídas em parte** (texto original preservado). Notas "Revisão M005" em D-001, D-005, D-017 e D-025 |
 
 ---
 
@@ -35,16 +37,24 @@
 | D-016 | Idioma: documentos em pt-BR, identificadores em inglês | Aceita |
 | D-017 | Estrutura mínima de diretórios | Aceita |
 | D-018 | `AGENTS.md` como ponto de entrada (Q-02) | Aceita |
-| D-019 | Engineering Harness é o primeiro Harness especializado (Q-03) | Aceita |
-| D-020 | Missões e relatórios em `harness/missions/` e `harness/reports/` nos projetos (Q-05) | Aceita |
+| D-019 | Engineering Harness é o primeiro Harness especializado (Q-03) | Aceita; **substituída em parte por D-029** |
+| D-020 | Missões e relatórios em `harness/missions/` e `harness/reports/` nos projetos (Q-05) | Aceita; consequência **substituída por D-035** |
 | D-021 | Licença MIT para o conteúdo próprio do Harness Core (Q-09) | Aceita |
 | D-022 | Relatório da Fase 1 reconstruído em `research/` (Q-10) | Aceita |
 | D-023 | Política de licenças para ferramentas e dependências (Q-08) | Aceita |
 | D-024 | Distribuição do Core por referência versionada (Q-01) | Aceita |
 | D-025 | Nenhuma ferramenta própria agora; `contract-lint` é a primeira candidata (Q-04) | Aceita |
-| D-026 | Rigor e versionamento dos padrões (Q-06) | Aceita |
+| D-026 | Rigor e versionamento dos padrões (Q-06) | Aceita; **substituída em parte por D-030 e D-036** |
 | D-027 | Cinco níveis de risco mantidos; regra para dados sensíveis (Q-07) | Aceita |
 | D-028 | Governança das decisões (Q-11) | Aceita |
+| D-029 | A Fase 3 é a Fundação universal; nenhum Harness especializado determina o Core | Aceita |
+| D-030 | Critério para a versão `1.0` dos padrões | Aceita |
+| D-031 | `HARNESS_STANDARD.md`, hierarquia de autoridade e manifesto único `harness/harness.yaml` | Aceita |
+| D-032 | Procedimentos em formato neutro, independente de agente | Aceita |
+| D-033 | Só dois JSON Schemas, validados com ferramenta existente | Aceita |
+| D-034 | Templates mínimos; `templates/` é a única estrutura herdável | Aceita |
+| D-035 | Histórico do próprio Core em `harness/`, nunca herdado | Aceita |
+| D-036 | Mission Standard alinhado ao documento de referência (`mission-standard/0.2`) | Aceita |
 
 > **Nota de correspondência (Missão 003):** o texto da Missão 003 se refere à "ausência de sistema de plugins" como D-010 e à "ausência de banco de dados" como D-011. No registro, os IDs são o inverso (**D-010 = banco/persistência**, **D-011 = plugins**). Os IDs originais foram mantidos para não quebrar referências. O conteúdo das duas decisões confere com a intenção da missão.
 
@@ -59,6 +69,7 @@
 - **Alternativas:** Core como runtime (recomendação da Fase 1) e Core como SDK de uma linguagem. Ambas rejeitadas.
 - **Consequências:** o valor do Core depende da qualidade dos documentos. As garantias técnicas ficam com o host ou com as ferramentas opcionais.
 - **Revisão M003:** esta decisão substitui as recomendações de arquitetura do relatório da Fase 1 (Agent Loop, Model Adapter e Event Log como núcleo do MVP). A substituição está registrada em [research/phase-1-deepseek-harness-audit.md](research/phase-1-deepseek-harness-audit.md), seção 9. O item (5) foi acrescentado por D-018.
+- **Revisão M005:** a composição ganha o **padrão de criação de Harnesses** ([HARNESS_STANDARD.md](HARNESS_STANDARD.md), D-031) e, conforme D-031, D-033 e D-034, o manifesto do Core, dois JSON Schemas e templates mínimos. Todos são artefatos de conhecimento e contrato, sem runtime. A natureza do Core descrita acima não muda.
 
 ### D-002 — Sem agent loop, model adapter, runtime ou interface própria
 - **Status:** Aceita (M003; preservada por exigência da Missão 003).
@@ -85,6 +96,7 @@
 - **Justificativa:** proibição de dependência global de Node/TS. JSON Schema já é usado por MCP e OpenAPI.
 - **Alternativas:** tipos TypeScript, Protobuf e Pydantic foram rejeitados como formato canônico.
 - **Consequências:** a validação automática depende de uma ferramenta futura (`contract-lint`, D-025). Arquivos `.schema.json` formais só serão criados quando houver um consumidor automático.
+- **Revisão M005:** D-033 define o consumidor automático: um **validador existente** de JSON Schema, executado por um comando documentado, instalado só no ambiente de trabalho. A validação automática deixa de depender do `contract-lint`. A regra de que cada schema precisa de um consumidor automático continua valendo.
 
 ### D-006 — Contrato único, interfaces plurais
 - **Status:** Aceita (M003; preservada por exigência da Missão 003).
@@ -160,6 +172,7 @@
 - **Status:** Aceita (M003).
 - **Decisão:** os documentos normativos ficam na raiz. Diretórios só são criados com conteúdo real e justificativa.
 - **Revisão M003:** foi criado `research/`, porque há um conteúdo concreto (D-022) e ele separa material histórico, não normativo, dos documentos normativos. `harness/missions/` e `harness/reports/` (D-020) são convenções **para os repositórios dos projetos**. Não foram criados no Core porque não há missões persistidas aqui (ver D-020, "Consequências"). `tools/` e `schemas/` continuam adiados até a primeira ferramenta ou o primeiro consumidor automático.
+- **Revisão M005:** três diretórios novos foram aprovados, cada um com conteúdo e decisão própria: `harness/` (histórico e manifesto do Core, D-035, criado na Missão 005), `schemas/` (D-033) e `templates/` (D-034). Os dois últimos só são criados junto com seus entregáveis. O trecho acima de que `harness/` não é criado no Core está substituído por D-035. `tools/` continua adiado.
 
 ---
 
@@ -193,7 +206,7 @@
 - **Consequências:** toda mudança estrutural nos documentos exige atualizar o índice do `AGENTS.md`.
 
 ### D-019 — Engineering Harness é o primeiro Harness especializado (Q-03)
-- **Status:** Aceita (decidida pela Missão 003).
+- **Status:** Aceita (decidida pela Missão 003). **Substituída em parte por D-029** (M005): o Engineering Harness deixa de ser o próximo projeto obrigatório e a validação do Core. Os critérios (1) a (5) abaixo continuam valendo, aplicados a qualquer Harness derivado.
 - **Decisão:** o Engineering Harness (desenvolvimento, debugging, testes, revisão de código, investigação de problemas) é o **próximo projeto recomendado**, a ser desenvolvido em repositório e missão próprios, depois da consolidação do Core.
 - **Justificativa:** é o domínio com missões reais já em andamento e com validadores objetivos (testes, builds, linters). Por isso é o melhor caso para validar se os padrões e contratos do Core facilitam de fato a construção de um Harness.
 - **Critérios de validação do Core** (a observar na construção do Engineering Harness):
@@ -209,7 +222,7 @@
 - **Decisão:** nos repositórios dos projetos, as missões persistidas ficam em `harness/missions/` e seus relatórios e evidências em `harness/reports/`. Nomes: `MISSION-NNN-slug.md` e `MISSION-NNN-slug-report.md` (evidências volumosas em `harness/reports/MISSION-NNN-slug/`). Só se persistem trabalhos que justifiquem **persistência, auditoria ou continuidade**; tarefas cotidianas não precisam de registro. O Core fornece o padrão, e cada projeto mantém seus registros.
 - **Justificativa:** é a opção mais simples, versionável e portável (D-010). O prefixo `harness/` evita colisão com pastas do projeto.
 - **Alternativas:** só em ferramentas de gestão (issues, Linear, Notion) foi rejeitado como fonte primária, porque fica fora do versionamento. Ainda é permitido *linkar* essas ferramentas.
-- **Consequências:** o próprio repositório Harness Core **não** cria `harness/` agora. As Missões 001–003 foram emitidas no chat, e o resultado delas está consolidado nos documentos e neste registro. Se o Core vier a ter missões que precisem de continuidade, elas seguirão a mesma convenção.
+- **Consequências:** ~~o próprio repositório Harness Core **não** cria `harness/` agora.~~ *(Substituída por D-035, M005.)* As Missões 001–003 foram emitidas no chat, e o resultado delas está consolidado nos documentos e neste registro. Se o Core vier a ter missões que precisem de continuidade, elas seguirão a mesma convenção.
 
 ### D-021 — Licença MIT (Q-09)
 - **Status:** Aceita (decidida pela Missão 003).
@@ -245,14 +258,15 @@
 ### D-025 — Nenhuma ferramenta própria agora (Q-04)
 - **Status:** Aceita (M003).
 - **Decisão:** nenhuma ferramenta opcional será construída antes de uma missão real demonstrar a lacuna (D-003, D-004). Ordem de candidatas, com gatilhos em [CAPABILITIES.md](CAPABILITIES.md), seção 5:
-  1. `contract-lint`: primeira candidata. Gatilho: 3 ou mais manifestos ou missões em uso, ou retrabalho por erro de formato. Provavelmente surgirá no Engineering Harness.
+  1. `contract-lint`: primeira candidata. Gatilho: 3 ou mais manifestos ou missões em uso, ou retrabalho por erro de formato. ~~Provavelmente surgirá no Engineering Harness.~~
   2. `mission-journal` e `evidence-capture`: candidatas para continuidade e evidência.
   3. `host-probe` e `confined-exec`: candidatas condicionadas ao host.
   4. Navegador: baixa prioridade.
 - **Consequências:** o catálogo continua documentando as candidatas e seus gatilhos.
+- **Revisão M005:** o gatilho do `contract-lint` pode ocorrer em qualquer Harness (D-029), não necessariamente no Engineering Harness. A validação por schema passa a usar uma ferramenta existente (D-033), então o `contract-lint` só se justificará para regras que um validador de JSON Schema não cobre. A decisão principal (nenhuma ferramenta própria agora) não muda.
 
 ### D-026 — Rigor e versionamento dos padrões (Q-06)
-- **Status:** Aceita (M003).
+- **Status:** Aceita (M003). **Substituída em parte** (M005): o critério da versão `1.0` é substituído por **D-030**; a frase "os campos obrigatórios do Mission Standard [...] ficam como estão" é substituída por **D-036** no que diz respeito ao Mission Standard (os campos do Tool Contract continuam como estão). Continuam valendo: missões pequenas no chat e SemVer de `0.x`.
 - **Decisão:** os campos obrigatórios do Mission Standard e do Tool Contract ficam como estão. Missões pequenas podem ser escritas direto no chat com as seções obrigatórias. Os padrões continuam em `0.x` até serem validados pelo Engineering Harness (D-019) em pelo menos **3 missões reais**. Depois disso, uma revisão registrada aqui decide pela versão `1.0`. Mudanças antes da `1.0` seguem SemVer de `0.x` (minor pode quebrar, com nota em DECISIONS).
 - **Justificativa:** não há evidência para mudar os campos agora. Validar com o uso é a forma mais barata e reversível.
 
@@ -270,3 +284,87 @@
   - Mudar uma decisão aceita exige uma nova entrada ou a marcação `Substituída por D-XXX`, preservando o histórico.
   - Decisões com compromisso jurídico, financeiro ou estratégico não coberto por instruções existentes ficam como recomendação até o proprietário decidir.
 - **Justificativa:** é a governança mínima que preserva a rastreabilidade sem criar processo burocrático.
+
+---
+
+## Decisões da Fase 3: Fundação universal (D-029 a D-036)
+
+> Propostas pela Missão 004 (planejamento, no chat) e aceitas pelo proprietário em 2026-12-03 (D-028). A execução é a Missão 005 ([harness/missions/MISSION-005-phase-3-foundation.md](harness/missions/MISSION-005-phase-3-foundation.md)).
+
+### D-029 — A Fase 3 é a Fundação universal; nenhum Harness especializado determina o Core
+- **Status:** Aceita (proprietário, M005). **Substitui em parte:** D-019.
+- **Contexto:** D-019 tornava o Engineering Harness o próximo projeto e a "validação real" do Core. O proprietário corrigiu o escopo: o Core é a fundação **universal** para criar Harnesses especializados de qualquer domínio (engenharia, cibersegurança, produção audiovisual, conteúdo etc.) e não é especializado em nenhum deles.
+- **Decisão:** a Fase 3 constrói a fundação universal: padrão de criação de Harnesses, manifesto, schemas mínimos e templates. Nenhum Harness especializado determina a arquitetura ou a maturidade do Core, e não há ordem obrigatória entre eles. Os critérios de validação (1) a (5) de D-019 continuam valendo para qualquer Harness derivado.
+- **Justificativa:** um Core moldado por um domínio vazaria especialização (D-003, critério 3) e obrigaria os demais domínios a reinventar fundamentos.
+- **Alternativas:** manter o Engineering Harness como validação única foi rejeitado pelo proprietário.
+- **Consequências:** [ARCHITECTURE.md](ARCHITECTURE.md), seção 9.1, foi reescrita. Os cabeçalhos dos documentos deixam de citar o Engineering Harness como validação. Menções a domínios ficam só como exemplos.
+
+### D-030 — Critério para a versão `1.0` dos padrões
+- **Status:** Aceita (proprietário, M005). **Substitui em parte:** D-026 (critério da `1.0`).
+- **Decisão:** os padrões ficam em `0.x` até que se cumpram as duas condições abaixo. Depois disso, uma revisão registrada neste documento decide pela `1.0`.
+  1. Um **exercício de conformidade** em três domínios distintos passa sem exigir nenhuma mudança no Core. O exercício é sintético: não exige Harnesses completos nem em produção.
+  2. Pelo menos **um Harness derivado real**, de qualquer domínio, está em uso com o padrão.
+- **Justificativa:** a universalidade só se demonstra em mais de um domínio. O derivado real cobre o que um exercício estrutural não demonstra: a capacidade de produzir resultados com menos intervenção (documento de referência, seção 12).
+- **Mantido de D-026:** missões pequenas no chat e SemVer de `0.x`.
+
+### D-031 — `HARNESS_STANDARD.md`, hierarquia de autoridade e manifesto único
+- **Status:** Aceita (proprietário, M005, **com ajuste da hierarquia de autoridade**).
+- **Contexto:** o proprietário definiu o documento `PADRAO_PARA_CRIACAO_DE_HARNESSES.md` como referência central para criar Harnesses e pediu que o padrão do Core partisse dele, sem recriá-lo.
+- **Decisão:**
+  1. **[HARNESS_STANDARD.md](HARNESS_STANDARD.md)** é o padrão operacional normativo para criar Harnesses derivados do Core. Ele parte do documento de referência: aponta o que o Core já cobre e complementa só o necessário, sem reproduzir o texto do documento.
+  2. **Hierarquia de autoridade** (definida pelo proprietário):
+     1. `DECISIONS.md`: decisões arquiteturais formalmente aprovadas;
+     2. `HARNESS_STANDARD.md`: padrão operacional normativo do Harness Core;
+     3. `PADRAO_PARA_CRIACAO_DE_HARNESSES.md`: referência conceitual e fundamentação do padrão.
+
+     O documento de referência **não sobrepõe automaticamente** decisões aprovadas. Toda divergência entre ele e o Core é identificada e resolvida formalmente, por uma decisão neste registro ou por uma entrada justificada no Anexo B do `HARNESS_STANDARD.md`.
+  3. O documento de referência é preservado como **cópia literal**, sem modificação, em [research/PADRAO_PARA_CRIACAO_DE_HARNESSES.md](research/PADRAO_PARA_CRIACAO_DE_HARNESSES.md) (SHA-256 `78d49e024fe9364179546472bc4b874c9ed7434935299ff4db1da22f0b31956f`). Sua função de referência conceitual, sem autoridade normativa, é declarada nos documentos que o citam, já que o arquivo não pode ser editado.
+  4. **Manifesto único:** todo Harness, inclusive o Core, tem um manifesto em `harness/harness.yaml` com `standard: harness-standard/0.1` e `kind: core | functional | project`.
+     - O Core (`kind: core`) não tem `extends` e declara em `provides` os padrões que fornece, com versão.
+     - Um derivado (`functional` ou `project`) tem `extends` obrigatório, com um único pai e uma referência fixa (tag ou commit, D-024).
+     - Campos de extensão usam o prefixo `x-`. O mesmo prefixo substitui o `aria_*` do [MISSION_STANDARD.md](MISSION_STANDARD.md), seção 11.
+- **Justificativa:** separar a fundamentação (documento de referência) do padrão operacional evita duplicação, que o próprio documento de referência aponta como antipadrão (seção 10). A hierarquia evita duas autoridades concorrentes. Um local fixo para o manifesto permite descoberta e validação uniformes.
+- **Alternativas:**
+  - Prevalência do documento de referência sobre o Core (versão original desta proposta): **rejeitada pelo proprietário**.
+  - Manifesto na raiz do repositório: rejeitado, porque polui a raiz dos projetos e diverge do contêiner `harness/` sugerido na seção 7 do documento de referência.
+  - Um schema por `kind`: rejeitado por duplicação.
+
+### D-032 — Procedimentos em formato neutro
+- **Status:** Aceita (proprietário, M005).
+- **Decisão:** um procedimento é um arquivo Markdown em `harness/procedures/<id>.md`, com front matter `id`, `summary`, `when_to_use`, `risk`, `inputs`, `outputs` e `checks`. O corpo é uma **referência prática**, não um workflow obrigatório (documento de referência, seção 4.6). Formatos de agente (por exemplo, `SKILL.md`) são **adaptações opcionais** derivadas da fonte neutra (`id` → `name`, `summary` → `description`) e nunca uma exigência universal. Ver [HARNESS_STANDARD.md](HARNESS_STANDARD.md), seção 6.
+- **Justificativa:** preserva a independência de agente (D-005, documento de referência, seção 6) e reaproveita o padrão já conhecido de front matter.
+- **Alternativas:** `SKILL.md` como formato canônico (prende a um ecossistema de agente) e workflows com passos obrigatórios (viola D-008). Ambos rejeitados.
+- **Consequências:** não há schema de procedimento por ora (D-033).
+
+### D-033 — Só dois JSON Schemas, validados com ferramenta existente
+- **Status:** Aceita (proprietário, M005).
+- **Decisão:** a Fase 3 cria só `schemas/harness.schema.json` e `schemas/tool-contract.schema.json` (draft 2020-12). Cada um tem um **consumidor automático**: um validador de JSON Schema já existente, executado por um comando documentado. Não há CI, ferramenta própria nem dependência obrigatória no repositório: o validador fica só no ambiente de trabalho (por exemplo, em um ambiente virtual fora do repositório), com a licença conferida antes do uso (D-023).
+- **Schemas adiados e seus gatilhos:**
+  - `mission`: quando surgir uma ferramenta que indexe missões;
+  - `result-envelope`: na primeira ferramenta própria;
+  - `procedure`: com 10 ou mais procedimentos ou ao construir um adaptador `SKILL.md`.
+- **Justificativa:** converter prosa em contrato só se justifica quando algo consome o contrato automaticamente (D-005). Manifestos de Harness e de ferramenta são os artefatos que um validador precisa verificar.
+- **Consequências:** atende ao gatilho de D-005 e de [ARCHITECTURE.md](ARCHITECTURE.md), seção 11, sem construir o `contract-lint`, que continua candidato (D-025). Os schemas são criados no Bloco B da Missão 005 (E3), não antes.
+
+### D-034 — Templates mínimos; `templates/` é a única estrutura herdável
+- **Status:** Aceita (proprietário, M005).
+- **Decisão:** `templates/` terá só seis arquivos, espelhando a estrutura de um Harness derivado: `AGENTS.md`, `harness/harness.yaml`, `harness/procedures/_procedure.md`, `harness/tools/_tool.yaml`, `harness/missions/_mission.md` e `harness/reports/_mission-report.md`. Nada fora de `templates/` é herdado por derivados. Derivados não precisam de um `CAPABILITIES.md` próprio: as capacidades ficam nos manifestos de `harness/tools/` e no `AGENTS.md`, e um catálogo próprio só se justifica se crescer.
+- **Justificativa:** escopo mínimo, alinhado aos contratos efetivamente definidos (missão, ferramenta, procedimento, manifesto).
+- **Consequências:** os templates são criados no Bloco B (E4). [CAPABILITIES.md](CAPABILITIES.md), seção 7, foi ajustada.
+
+### D-035 — Histórico do próprio Core em `harness/`, nunca herdado
+- **Status:** Aceita (proprietário, M005). **Substitui:** a consequência de D-020 de que o Core não cria `harness/`.
+- **Decisão:** o Core persiste as próprias missões em `harness/missions/`, os relatórios em `harness/reports/` e o manifesto em `harness/harness.yaml` (D-031). Esse conteúdo registra o desenvolvimento do Core e **nunca** é herdado ou copiado por derivados, já que só `templates/` é herdável (D-034).
+- **Justificativa:** a Fase 3 tem vários blocos com aprovação entre eles. A continuidade não pode depender da memória de uma sessão (documento de referência, seção 4.10; lição de D-010 e D-015).
+
+### D-036 — Mission Standard alinhado ao documento de referência
+- **Status:** Aceita (proprietário, M005). **Substitui em parte:** D-026 (campos obrigatórios do Mission Standard).
+- **Contexto:** a seção 8 do documento de referência inclui os critérios de reprovação no conteúdo mínimo de uma missão, mas o Mission Standard os tratava como opcionais. A análise de lacunas também encontrou pontos não cobertos nas seções 4.9, 4.10, 4.11 e 5 do documento de referência.
+- **Decisão:** o [MISSION_STANDARD.md](MISSION_STANDARD.md) passa para **`mission-standard/0.2`**, com estas mudanças:
+  1. "Critérios de reprovação" vira seção **obrigatória**. O padrão define uma lista universal de reprovação, e a missão pode escrever "Padrão" e acrescentar o que for específico. Missões `0.1` sem essa seção seguem a lista padrão.
+  2. O relatório ganha o estado "não verificado" para critérios e as seções obrigatórias "Limitações conhecidas" e "Estado de continuidade".
+  3. A conduta do agente passa a incluir: inspecionar o estado real antes de alterar; o ciclo corrigir e verificar de novo; avaliar os critérios de reprovação; e não pedir confirmação para decisões rotineiras cobertas pelas regras.
+  4. Entram duas condições de parada: conflito entre instruções vigentes sem regra de prioridade; e bloqueio sem caminho seguro depois de tentativas razoáveis.
+  5. O template passa a ter as 13 seções da tabela, corrigindo a inconsistência de 13 × 12.
+- **Justificativa:** alinha o Core à referência sem aumentar o custo de missões pequenas (a lista padrão evita reescrever o óbvio). A lacuna de continuidade foi observada na própria Fase 3.
+- **Versionamento:** mudança incompatível em `0.x` (minor), conforme D-026.

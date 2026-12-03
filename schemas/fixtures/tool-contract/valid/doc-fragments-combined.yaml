@@ -1,0 +1,104 @@
+# Fixture válida: combina os fragmentos de TOOL_CONTRACTS.md, seções 2.2, 3.1, 3.2, 4.1 a 4.4 e 7,
+# com valores concretos no lugar das alternativas "a | b" da documentação. Inclui uma operação
+# irreversible com requires_approval preenchido (caso positivo da regra da seção 3.2).
+contract: tool-contract/0.1
+id: sample-publisher
+name: Sample publisher
+version: 1.0.0
+kind: tool
+provided_by: project:sample-project
+summary: Valida e publica um artefato; usar só quando a missão autorizar a publicação.
+operations:
+  - name: validate
+    summary: Valida um arquivo contra o padrão.
+    risk: read
+    idempotent: true
+    input:
+      type: object
+      required: [path]
+      properties:
+        path: { type: string, description: Caminho relativo ao workspace }
+      additionalProperties: false
+    output:
+      type: object
+      properties:
+        valid: { type: boolean }
+        issues: { type: array, items: { type: object } }
+    side_effects: []
+    evidence: [command]
+  - name: publish
+    summary: Publica o artefato validado em um destino externo.
+    risk: irreversible
+    idempotent: false
+    input:
+      type: object
+      required: [path, target]
+      properties:
+        path: { type: string }
+        target: { type: string }
+    output:
+      type: object
+      properties:
+        url: { type: string }
+    side_effects: ["publica um artefato fora do workspace"]
+    evidence: [reference]
+interfaces:
+  cli:
+    command: sample-publisher
+    invocation: "sample-publisher <operation> --input-json '<json>'"
+    output: json
+  mcp:
+    transport: stdio
+    command: "sample-publisher mcp"
+    tools:
+      - operation: validate
+        mcp_name: sample_publisher_validate
+  http:
+    base_url: "${env:SAMPLE_BASE_URL}"
+    openapi: ./openapi.yaml
+    auth: { credential: env:SAMPLE_API_KEY, scheme: bearer }
+  library:
+    language: python
+    package: sample_publisher
+    entrypoint: "sample_publisher.validate"
+requirements:
+  runtime: [{ name: python, version: ">=3.11" }]
+  os: [linux, macos, windows]
+  host_capabilities: [host.shell, host.network]
+  network: restricted
+  network_hosts: [publish.example.org]
+  credentials:
+    - ref: env:SAMPLE_API_KEY
+      scope: "publish:write"
+      required: true
+  depends_on: []
+permissions:
+  filesystem:
+    read: ["${workspace}/**"]
+    write: []
+  process:
+    spawns: false
+    commands: []
+  network:
+    egress: listed
+  external_effects: ["publica um artefato em publish.example.org"]
+  max_risk: irreversible
+  requires_approval: [publish]
+compatibility:
+  hosts: [arena, codex, claude-code, any-with-shell, any-with-mcp]
+  harnesses: [core, project:sample-project]
+  os: [linux, macos, windows]
+  tested_on: []
+  known_issues: []
+limits: { timeout_ms: 30000 }
+errors:
+  - code: sample-publisher/TARGET_REJECTED
+    maps_to: PERMISSION_DENIED
+    description: O destino recusou a publicação.
+examples:
+  - operation: validate
+    input: { path: artifact.txt }
+    expect: { ok: true }
+license: { spdx: MIT, origin: própria }
+owner: sample-owner
+docs: https://example.org/sample-publisher

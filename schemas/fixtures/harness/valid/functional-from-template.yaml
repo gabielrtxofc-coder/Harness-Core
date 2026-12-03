@@ -1,0 +1,15 @@
+# Fixture válida: templates/harness/harness.yaml preenchido (kind: functional, pai = Core por tag).
+# A tag v0.1.0 é ilustrativa (a primeira tag prevista em D-024) e ainda não existe: a fixture testa só o formato de ref por tag.
+standard: harness-standard/0.1
+id: sample-functional
+name: Sample Functional Harness
+kind: functional
+version: 0.1.0
+summary: Harness funcional de exemplo, neutro de domínio, usado só para validar o schema.
+entrypoint: AGENTS.md
+extends:
+  id: harness-core
+  source: https://github.com/gabielrtxofc-coder/Harness-Core
+  ref: v0.1.0
+  standards: [harness-standard/0.1, mission-standard/0.2, tool-contract/0.1]
+owner: sample-owner

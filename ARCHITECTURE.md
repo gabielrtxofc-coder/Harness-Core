@@ -1,16 +1,16 @@
 # Harness Core — Arquitetura
 
-> **Status:** Aceita (Missão 003; ver [DECISIONS.md](DECISIONS.md), D-001 a D-028). Os padrões continuam em `0.x` até serem validados pelo Engineering Harness (D-026).
+> **Status:** Aceita (Missão 003, revisada na Missão 005; ver [DECISIONS.md](DECISIONS.md), D-001 a D-036). Os padrões continuam em `0.x` até cumprirem o critério de D-030.
 > **Escopo:** este documento só especifica. Não há implementação associada.
-> **Ponto de entrada para agentes:** [AGENTS.md](AGENTS.md) · **Documentos relacionados:** [CAPABILITIES.md](CAPABILITIES.md) · [MISSION_STANDARD.md](MISSION_STANDARD.md) · [TOOL_CONTRACTS.md](TOOL_CONTRACTS.md) · [DECISIONS.md](DECISIONS.md)
+> **Ponto de entrada para agentes:** [AGENTS.md](AGENTS.md) · **Documentos relacionados:** [HARNESS_STANDARD.md](HARNESS_STANDARD.md) · [CAPABILITIES.md](CAPABILITIES.md) · [MISSION_STANDARD.md](MISSION_STANDARD.md) · [TOOL_CONTRACTS.md](TOOL_CONTRACTS.md) · [DECISIONS.md](DECISIONS.md)
 
 ---
 
 ## 1. O que é o Harness Core
 
-O Harness Core é uma **fundação de capacidades para agentes de IA**: uma caixa de ferramentas mais um guia operacional. Ele entrega quatro coisas:
+O Harness Core é uma **fundação de capacidades para agentes de IA**: uma caixa de ferramentas mais um guia operacional. É também a **fundação universal para criar Harnesses especializados** de qualquer domínio, sem que cada um precise reinventar os fundamentos (D-029). Ele entrega cinco coisas:
 
-1. **Padrões:** como estruturar uma missão ([MISSION_STANDARD.md](MISSION_STANDARD.md)) e como descrever uma ferramenta ([TOOL_CONTRACTS.md](TOOL_CONTRACTS.md)).
+1. **Padrões:** como criar um Harness derivado ([HARNESS_STANDARD.md](HARNESS_STANDARD.md)), como estruturar uma missão ([MISSION_STANDARD.md](MISSION_STANDARD.md)) e como descrever uma ferramenta ([TOOL_CONTRACTS.md](TOOL_CONTRACTS.md)).
 2. **Catálogo:** quais capacidades existem, para que servem, o que exigem e onde funcionam ([CAPABILITIES.md](CAPABILITIES.md)).
 3. **Orientações:** diretrizes de segurança, qualidade e evidência, proporcionais ao risco (seção 6).
 4. **Ponto de entrada:** [AGENTS.md](AGENTS.md), um índice operacional curto para qualquer agente compatível (D-018).
@@ -62,8 +62,8 @@ flowchart TB
     end
 
     subgraph FH["Functional Harnesses"]
-        F1["Engineering Harness"]
-        F2["Research Harness"]
+        F1["ex.: Engineering Harness"]
+        F2["ex.: Research Harness"]
     end
 
     subgraph PH["Project Harnesses"]
@@ -192,8 +192,8 @@ Este é o mecanismo mais simples que permite identificar o que o ambiente oferec
 ```mermaid
 flowchart LR
     CORE["Harness Core<br/>(padrões, contratos, catálogo, orientações)"]
-    ENG["Engineering Harness"]
-    RES["Research Harness"]
+    ENG["ex.: Engineering Harness"]
+    RES["ex.: Research Harness"]
     OTH["Outros Functional Harnesses"]
     PROJ["Project Harness<br/>(ex.: repositório X)"]
     ARIA["Aria"]
@@ -212,14 +212,18 @@ flowchart LR
 | **Functional → Core** | Herda Mission Standard, Tool Contracts, níveis de risco e Guidelines. Adiciona procedimentos de domínio (playbooks), ferramentas e validadores próprios, todos descritos pelos contratos do Core. Pode **endurecer** as políticas, nunca afrouxar. |
 | **Project → Functional/Core** | Adiciona contexto (instruções do repositório, comandos, glossário), restrições e verificações do projeto. Escolhe quais capacidades usar. Pode endurecer, nunca afrouxar. |
 | **Aria → Core** | Consome os padrões e contratos (as missões e ferramentas da Aria seguem o mesmo vocabulário) e pode ter infraestrutura própria: execução, memória, coordenação, workflows, gestão de agentes. **Nada disso volta para o Core** só porque a Aria precisa. Uma peça da Aria só desce para o Core se passar nos critérios da seção 4.2 e for útil sem a infraestrutura da Aria. |
-| **Compartilhamento** | Uma ferramenta criada em um Functional Harness pode ser promovida a ferramenta opcional do Core se se mostrar útil a outros Harnesses (registrado em DECISIONS.md). |
+| **Compartilhamento** | Os nomes de domínio nos diagramas são só exemplos (D-029). Uma ferramenta criada em um Functional Harness pode ser promovida a ferramenta opcional do Core se se mostrar útil a outros Harnesses (registrado em DECISIONS.md). |
 
-### 9.1 Próximo Harness: Engineering Harness
-O **Engineering Harness** (desenvolvimento, debugging, testes, revisão de código, investigação de problemas) é o primeiro Functional Harness e o próximo projeto recomendado (D-019). Ele será construído em missão e repositório próprios e servirá como **validação real** do Core. Os critérios de validação estão em D-019. As lacunas encontradas voltam ao Core como decisões novas (D-026).
+### 9.1 Harnesses especializados
+O Core é a fundação **universal** para Harnesses especializados de qualquer domínio (por exemplo: engenharia de software, cibersegurança, produção audiovisual, conteúdo). Nenhum deles determina a arquitetura ou a maturidade do Core, e não há ordem obrigatória de construção (D-029, que substitui em parte D-019).
+
+- **Como criar um derivado:** [HARNESS_STANDARD.md](HARNESS_STANDARD.md).
+- **Como o Core é validado:** por um exercício de conformidade em três domínios e por pelo menos um Harness derivado real (D-030). Os critérios (1) a (5) de D-019 continuam sendo usados para avaliar qualquer derivado.
+- **Lacunas** encontradas em qualquer Harness voltam ao Core como decisões novas, se passarem nos critérios da seção 4.2.
 
 ### 9.2 Onde cada camada guarda seus registros
-- **Core:** documentos normativos na raiz; pesquisa histórica em `research/` (não normativa).
-- **Projetos:** missões persistidas em `harness/missions/` e relatórios/evidências em `harness/reports/`, só para trabalhos que justifiquem persistência, auditoria ou continuidade (D-020, [MISSION_STANDARD.md](MISSION_STANDARD.md), seção 2).
+- **Core:** documentos normativos na raiz; schemas e casos de teste em `schemas/` (D-033); histórico de desenvolvimento e manifesto em `harness/` (D-035, nunca herdado); material de referência e pesquisa em `research/` (não normativo; inclui o [documento de referência](research/PADRAO_PARA_CRIACAO_DE_HARNESSES.md), fundamentação conceitual do [HARNESS_STANDARD.md](HARNESS_STANDARD.md), D-031). Só `templates/` é herdável por derivados (D-034).
+- **Harnesses derivados e projetos:** manifesto em `harness/harness.yaml` (D-031); missões persistidas em `harness/missions/` e relatórios/evidências em `harness/reports/`, só para trabalhos que justifiquem persistência, auditoria ou continuidade (D-020, [MISSION_STANDARD.md](MISSION_STANDARD.md), seção 2).
 - **Consumo do Core:** por referência versionada (URL + tag/commit + versão do padrão). Cópia ou submodule são opcionais (D-024).
 
 ## 10. Matriz dos 12 componentes (reavaliação)
@@ -235,7 +239,7 @@ Formato: a categoria **principal** aparece em negrito; as responsabilidades comp
 | 4 | **Permission Management** | **Agent Host** | **Host:** aplicação técnica (sandbox, modos, permissões). **Core:** vocabulário de risco, declaração de permissões na missão e no manifesto de ferramenta, regra "mais restritivo vence", fail-closed. **Optional Tool:** limites aplicados dentro de cada ferramenta própria, ou um executor confinado se o host não tiver sandbox. **Aria:** motor de políticas próprio. | Os hosts-alvo já têm mecanismos de permissão. O Core define *o que* é permitido em linguagem comum; quem *impõe* é o host ou a própria ferramenta. |
 | 5 | **Task Management** | **Agent Host** / agente | **Agente/host:** planejamento, todo, progresso dentro da sessão. **Core:** estados da missão e formato do relatório (Mission Standard). **Project:** guarda missões e relatórios persistidos em `harness/missions/` e `harness/reports/` (D-020). **Aria:** gerenciador de tarefas/fila. | Planejar é papel do agente (princípio central). O Core só padroniza o *contrato* da missão e a prestação de contas, sem orquestrador. |
 | 6 | **Execution Environment** | **Agent Host** | **Host:** terminal, processos, arquivos, sandbox. **Core:** campo `requirements` nos contratos (runtime, SO, rede, permissões). **Optional Tool:** executor confinado/ambiente específico se o host não tiver. **Aria:** infraestrutura de execução própria. | Todo host-alvo executa comandos. O Core não deve ter terminal próprio (restrição da missão). |
-| 7 | **Workflow Management** | **Functional Harness** | **Functional:** playbooks de domínio (ex.: implementar → testar → revisar → PR), como documentos. **Core:** suporte a fases e *gates* de aprovação no Mission Standard. **Aria:** orquestrador de workflows. **Agente:** decide a execução dentro de cada fase. | Workflows são de domínio por natureza. Um motor de workflow no Core violaria o princípio central e a simplicidade. |
+| 7 | **Workflow Management** | **Functional Harness** | **Functional:** procedimentos de domínio (D-032; ex.: implementar → testar → revisar → PR), como documentos. **Core:** suporte a fases e *gates* de aprovação no Mission Standard. **Aria:** orquestrador de workflows. **Agente:** decide a execução dentro de cada fase. | Workflows são de domínio por natureza. Um motor de workflow no Core violaria o princípio central e a simplicidade. |
 | 8 | **Validation System** | **Core** (padrão) + Functional + Project | **Core:** critérios de aceitação verificáveis, padrão de evidência, "verify the world". **Functional:** validadores de domínio (testes, lint, checagem de citações). **Project:** verificações específicas (comandos de teste do repositório). **Optional Tool:** validadores reutilizáveis (ex.: validar manifesto/missão). | A verificação objetiva é universal e define a qualidade de qualquer Harness. Os validadores concretos são de domínio/projeto. |
 | 9 | **Error Recovery** | **Agente** (raciocínio) + **Core** (contrato) | **Agente:** diagnosticar e decidir como corrigir. **Core:** envelope de erro padronizado nas ferramentas (`code`, `retryable`, `retry_after`, detalhes) + orientação de recuperação e escalonamento no Mission Standard. **Host:** novas tentativas de rede/modelo. **Aria:** recuperação automática e retomada. | Recuperar exige julgamento (papel do agente). O que o Core pode fazer é tornar os erros *legíveis e acionáveis* por contrato, como o `LlmFailure` normalizado visto na Fase 1. |
 | 10 | **Persistent Memory** | **Project Harness** | **Project:** artefatos duráveis versionados (missões, relatórios, decisões) no próprio repositório, em `harness/` (D-020). **Host:** memória/sessão do ambiente. **Core:** convenção de quais artefatos são duráveis e como referenciá-los. **Aria:** sistema de memória próprio. | Arquivos versionados no repositório oferecem persistência auditável sem banco nem sistema novo. Memória semântica sofisticada é escopo da Aria. |
@@ -251,12 +255,12 @@ Formato: a categoria **principal** aparece em negrito; as responsabilidades comp
 
 | Evolução | Só acontece quando... |
 |---|---|
-| Esquemas JSON formais (arquivos `.schema.json`) para missão e manifesto | Existir uma ferramenta que valide ou consuma esses arquivos automaticamente |
+| Esquemas JSON formais (arquivos `.schema.json`) | Existir um consumidor automático. **Atendido para `harness` e `tool-contract`** por um validador existente com comando documentado (D-033). `mission`, `result-envelope` e `procedure` seguem adiados com os gatilhos de D-033 |
 | Primeira ferramenta opcional | Houver uma lacuna demonstrada em pelo menos uma missão real e o host não oferecer alternativa |
 | Perfis por host no catálogo | O mesmo mapeamento for repetido em 2+ missões no mesmo host |
 | Mecanismo de plugins/registro dinâmico | Houver 5+ ferramentas e a integração manual (config MCP/CLI) virar gargalo comprovado |
-| Diretório de ferramentas/estrutura de pastas (`tools/`, `schemas/`) | Existir a primeira ferramenta ou o primeiro consumidor automático (D-017) |
-| Versão `1.0` dos padrões | Validação em pelo menos 3 missões reais do Engineering Harness (D-026) |
+| Diretórios novos | `harness/`, `schemas/` e `templates/` aprovados por D-035, D-033 e D-034 (D-017, Revisão M005) e **criados na Missão 005** com seus entregáveis. `tools/` só com a primeira ferramenta própria |
+| Versão `1.0` dos padrões | Exercício de conformidade em 3 domínios sem mudança no Core + pelo menos 1 Harness derivado real (D-030, que substitui o critério de D-026) |
 
 ## 12. Glossário mínimo
 
@@ -266,3 +270,8 @@ Formato: a categoria **principal** aparece em negrito; as responsabilidades comp
 - **Missão:** unidade de trabalho com objetivo, limites e critérios de aceitação ([MISSION_STANDARD.md](MISSION_STANDARD.md)).
 - **Evidência:** artefato observável que comprova um critério.
 - **Gate:** ponto da missão que exige aprovação humana antes de prosseguir.
+- **Harness:** conjunto de contexto, ferramentas, permissões, instruções, procedimentos, critérios, memória e evidências que permite a agentes executar trabalho complexo com autonomia e verificação. Definição conceitual completa no [documento de referência](research/PADRAO_PARA_CRIACAO_DE_HARNESSES.md), seção 1.
+- **Harness derivado:** Harness `functional` ou `project` que estende o Core (ou outro derivado) por referência fixa ([HARNESS_STANDARD.md](HARNESS_STANDARD.md)).
+- **Manifesto de Harness:** arquivo `harness/harness.yaml` que identifica um Harness, seu tipo, sua versão e seu pai (D-031).
+- **Procedimento:** referência prática, em formato neutro, para um trabalho recorrente ou delicado; não é um roteiro obrigatório (D-032).
+- **Critério de aceitação × aprovação humana:** o documento de referência chama de "critérios de aprovação" o que o Core chama de **critérios de aceitação**. No Core, "aprovação" designa só a decisão humana (gates, ações de risco).

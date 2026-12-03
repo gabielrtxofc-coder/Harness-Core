@@ -1,0 +1,55 @@
+# Template: manifesto de ferramenta, validador ou integração (tool-contract/0.1).
+# Copie para harness/tools/<id>.yaml, substitua os marcadores "<…>" e remova o que não se aplicar.
+# Antes de descrever uma ferramenta, verifique se o host já oferece a capacidade (D-004).
+# Referência: TOOL_CONTRACTS.md. Schema: schemas/tool-contract.schema.json.
+
+contract: tool-contract/0.1
+id: "<id-em-kebab-case>"
+name: "<Nome legível>"
+version: "<tool: MAJOR.MINOR.PATCH | integration: versão ou faixa do terceiro, ex.: >=2>"
+kind: "<tool | integration>"
+provided_by: "<functional:<id-do-harness> | project:<id-do-harness> | host | external>"
+summary: "<O que faz e quando usar, em uma frase>"
+description: "<Opcional: detalhes, quando não usar, armadilhas>"
+operations:
+  - name: "<nome_da_operacao>"
+    summary: "<O que a operação faz>"
+    risk: "<read | write-local | execute | external | irreversible>"
+    idempotent: "<true | false>"
+    input:                         # JSON Schema (draft 2020-12) da entrada
+      type: object
+      required: ["<campo>"]
+      properties:
+        "<campo>": { type: string, description: "<descrição>" }
+      additionalProperties: false
+    output:                        # JSON Schema da saída (para tool: o campo data do envelope)
+      type: object
+      description: "<descrição da saída>"
+    side_effects: []               # efeitos legíveis: arquivos criados, chamadas externas
+    evidence: ["<command | file | reference | observation | decision>"]
+interfaces:                        # pelo menos uma; mantenha só as que existem (cli, mcp, http, library)
+  cli:
+    command: "<executável>"
+    invocation: "<executável> <argumentos>"
+    output: "<json | text>"
+requirements:
+  runtime: [{ name: "<runtime ou binário>", version: "<faixa de versão>" }]
+  os: ["<linux | macos | windows>"]
+  host_capabilities: ["<host.id da lista canônica>"]   # CAPABILITIES.md, seção 2
+  network: "<none | restricted | required>"
+  network_hosts: []                # destinos de rede, obrigatórios se network for restricted ou required (e com egress: listed)
+  credentials: []                  # sempre por referência: { ref: "env:<NOME>", scope: "<escopo>", required: false }
+permissions:
+  filesystem: { read: ["<padrão de caminho>"], write: [] }
+  process: { spawns: "<true | false>" }
+  network: { egress: "<none | listed | any>" }
+  external_effects: []
+  max_risk: "<maior risco entre as operações>"
+  requires_approval: []            # operações irreversible precisam aparecer aqui
+compatibility:
+  hosts: ["<host, any-with-shell ou any-with-mcp>"]
+  os: ["<linux | macos | windows>"]
+  tested_on: []                    # só verificações executadas de fato
+errors: []                         # códigos específicos: { code: "<id>/<CODIGO>", maps_to: "<código padrão>" }
+license: { spdx: "<identificador SPDX>", origin: "<URL de origem ou própria>" }   # obrigatória para tool e para provided_by: external
+owner: "<responsável pela manutenção>"

@@ -1,6 +1,6 @@
 # Harness Core — Catálogo de Capacidades
 
-> **Status:** Aceita (Missão 003; [DECISIONS.md](DECISIONS.md), D-004, D-011, D-012, D-025). O status de cada capacidade está nas tabelas.
+> **Status:** Aceita (Missão 003, revisado na Missão 005; [DECISIONS.md](DECISIONS.md), D-004, D-011, D-012, D-025, D-031, D-033, D-034). O status de cada capacidade está nas tabelas.
 > Este catálogo é **descritivo**: diz o que existe, para que serve, como usar, o que exige e onde funciona. Não é um registro em tempo de execução (ver [ARCHITECTURE.md](ARCHITECTURE.md), seção 10, item 3).
 
 ---
@@ -66,6 +66,9 @@ Os recursos dos hosts mudam com frequência. A tabela abaixo serve de ponto de p
 
 | ID | Capacidade | Para que serve | Como usar | Entradas → Saídas | Compatibilidade | Status |
 |---|---|---|---|---|---|---|
+| `harness-standard` | Padrão de criação de Harnesses | Criar Harnesses especializados de qualquer domínio sem reinventar os fundamentos | Seguir [HARNESS_STANDARD.md](HARNESS_STANDARD.md) | Necessidade de um domínio ou projeto → Harness derivado (`AGENTS.md` + `harness/`) | Qualquer agente que leia Markdown | `especificada` |
+| `contract-schemas` | Schemas de manifesto | Validar automaticamente manifestos de Harness e de ferramenta | Comando de [HARNESS_STANDARD.md](HARNESS_STANDARD.md), seção 12, com um validador existente | Manifesto YAML → aceito ou erros apontados | Qualquer validador JSON Schema 2020-12 | `disponível` |
+| `harness-templates` | Templates de Harness derivado | Começar um Harness sem reescrever ponto de entrada, manifesto, procedimento, ferramenta, missão e relatório | Copiar de [templates/](templates/) e preencher os marcadores | Template → arquivo do derivado | Qualquer agente que leia Markdown e YAML | `disponível` |
 | `mission-standard` | Padrão de missão | Dar ao agente objetivo, limites, critérios e evidências sem ditar o "como" | Escrever a missão no formato de [MISSION_STANDARD.md](MISSION_STANDARD.md) | Intenção humana → arquivo de missão | Qualquer agente que leia Markdown | `especificada` |
 | `mission-report` | Padrão de relatório | Prestação de contas verificável (critérios × evidências, fatos × hipóteses) | Seção 7 do Mission Standard | Execução → relatório | Qualquer agente | `especificada` |
 | `tool-contracts` | Contrato de ferramenta | Descrever qualquer ferramenta/integração de forma portável | [TOOL_CONTRACTS.md](TOOL_CONTRACTS.md) | Ferramenta → manifesto | Qualquer linguagem/protocolo | `especificada` |
@@ -102,11 +105,11 @@ Correspondem aos IDs `host.*` da seção 2. A forma de usar depende de cada host
 
 ## 5. Ferramentas opcionais (candidatas)
 
-Nenhuma ferramenta será construída antes de uma missão real demonstrar a lacuna (D-025). Ordem das candidatas: `contract-lint` (primeira) → `mission-journal`/`evidence-capture` → `host-probe`/`confined-exec` → navegador. Toda dependência de uma ferramenta segue a política de licenças D-023. A lista abaixo registra as candidatas **já avaliadas pelos critérios de simplicidade** para que decisões futuras não precisem repetir a análise.
+Nenhuma ferramenta será construída antes de uma missão real demonstrar a lacuna (D-025). A validação de manifestos por JSON Schema usa um validador **existente**, não uma ferramenta própria (D-033). Ordem das candidatas: `contract-lint` (primeira) → `mission-journal`/`evidence-capture` → `host-probe`/`confined-exec` → navegador. Toda dependência de uma ferramenta segue a política de licenças D-023. A lista abaixo registra as candidatas **já avaliadas pelos critérios de simplicidade** para que decisões futuras não precisem repetir a análise.
 
 | ID | Problema que resolve | Por que o host/agente não resolve | Por que no Core | Alternativa mais simples | Custo | Gatilho para construir | Status |
 |---|---|---|---|---|---|---|---|
-| `contract-lint` | Validar manifestos de ferramenta e arquivos de missão contra o padrão | O agente pode errar campos. A validação manual é repetitiva | Todos os Harnesses usarão os mesmos padrões | Revisão manual guiada pelos documentos | Baixo (validador de esquema) | Haver ≥ 3 manifestos ou missões em uso, ou um erro de formato causar retrabalho | `proposta` |
+| `contract-lint` | Validar manifestos de ferramenta e arquivos de missão contra o padrão, nas regras que um validador de JSON Schema existente não cobre (D-033) | O agente pode errar campos. A validação manual é repetitiva | Todos os Harnesses usarão os mesmos padrões | Revisão manual guiada pelos documentos | Baixo (validador de esquema) | Haver ≥ 3 manifestos ou missões em uso, ou um erro de formato causar retrabalho | `proposta` |
 | `host-probe` | Gerar automaticamente o mapa do Host Capability Check | Hoje o agente faz isso sozinho | Útil a todos os Harnesses | O checklist manual (seção 2) | Baixo/médio (varia por host) | O mesmo mapeamento ser refeito manualmente em várias missões, ou houver divergência entre agentes | `proposta` |
 | `confined-exec` | Executar comandos com limites (caminhos, timeout, rede) onde o host **não** tem sandbox | Alguns hosts podem não oferecer isolamento técnico | Segurança aplicada é princípio do projeto | Usar o sandbox do host; restringir a missão a leitura | Alto (depende do SO: namespaces/Landlock, Seatbelt, etc.) | Uma missão real precisar de execução de risco em um host sem sandbox | `proposta` |
 | `mission-journal` | Diário append-only de eventos relevantes da missão, quando o host não preserva histórico | Alguns hosts perdem o histórico entre sessões | A rastreabilidade é universal | Relatório de missão + commits | Baixo (arquivo JSONL/Markdown) | Uma missão longa precisar ser retomada por outro agente e o relatório não bastar | `proposta` |
@@ -156,6 +159,6 @@ manifest: caminho do manifesto, se houver
 | Camada | Onde registra suas capacidades |
 |---|---|
 | Core | Este documento |
-| Functional Harness | Catálogo próprio, no mesmo formato, que referencia o Core |
-| Project Harness | Seção de capacidades nas instruções do projeto (ou catálogo próprio, se crescer) |
+| Functional Harness | Manifestos em `harness/tools/` + seção de ferramentas no `AGENTS.md`; catálogo próprio, no mesmo formato, só se crescer (D-034) |
+| Project Harness | Manifestos em `harness/tools/` + seção de ferramentas no `AGENTS.md`; catálogo próprio só se crescer (D-034) |
 | Aria | Catálogo próprio; pode referenciar entradas do Core |

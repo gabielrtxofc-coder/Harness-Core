@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:harness-core:schema:harness-standard:0.1",
+  "title": "Manifesto de Harness (harness-standard/0.1)",
+  "description": "Valida harness/harness.yaml de qualquer Harness: o Core (kind: core) ou um derivado (functional, project). Fonte normativa: HARNESS_STANDARD.md, seção 5; decisões D-031 e D-033.",
+  "type": "object",
+  "required": ["standard", "id", "name", "kind", "version", "summary", "entrypoint", "owner"],
+  "properties": {
+    "standard": {
+      "const": "harness-standard/0.1",
+      "description": "Versão do padrão de Harnesses seguida por este manifesto."
+    },
+    "id": { "$ref": "#/$defs/kebabId" },
+    "name": { "$ref": "#/$defs/nonEmptyString" },
+    "kind": {
+      "enum": ["core", "functional", "project"],
+      "description": "core = o Harness Core; functional = um domínio; project = um projeto específico."
+    },
+    "version": { "$ref": "#/$defs/semver" },
+    "summary": { "$ref": "#/$defs/nonEmptyString" },
+    "entrypoint": {
+      "$ref": "#/$defs/relativePath",
+      "description": "Caminho do ponto de entrada, relativo à raiz do repositório (normalmente AGENTS.md)."
+    },
+    "extends": { "$ref": "#/$defs/extends" },
+    "provides": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/providedStandard" },
+      "description": "Padrões fornecidos por este Harness, com versão."
+    },
+    "owner": { "$ref": "#/$defs/nonEmptyString" }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "core" } }, "required": ["kind"] },
+      "then": {
+        "required": ["provides"],
+        "not": { "required": ["extends"] },
+        "description": "O Core não tem pai e declara os padrões que fornece (D-031)."
+      },
+      "else": {
+        "required": ["extends"],
+        "description": "Todo derivado declara um único pai com referência fixa (D-031, D-024)."
+      }
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": { "type": "string", "minLength": 1 },
+    "kebabId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Identificador estável em kebab-case."
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^/\\\\]",
+      "not": { "pattern": "(^|[/\\\\])\\.\\.([/\\\\]|$)" },
+      "description": "Caminho relativo à raiz do repositório, sem '..' e sem barra inicial."
+    },
+    "standardRef": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "description": "Padrão e versão, no formato <id>/<MAJOR>.<MINOR> (ex.: mission-standard/0.2)."
+    },
+    "fixedRef": {
+      "type": "string",
+      "pattern": "^(v(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?|[0-9a-f]{7,40})$",
+      "description": "Referência fixa: tag vMAJOR.MINOR.PATCH (D-024) ou hash de commit (7 a 40 caracteres hexadecimais). Branches não são aceitas."
+    },
+    "extends": {
+      "type": "object",
+      "required": ["id", "source", "ref"],
+      "properties": {
+        "id": { "$ref": "#/$defs/kebabId" },
+        "source": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "URL do repositório do pai."
+        },
+        "ref": { "$ref": "#/$defs/fixedRef" },
+        "standards": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/standardRef" },
+          "uniqueItems": true,
+          "description": "Versões dos padrões do pai efetivamente usadas (D-024)."
+        }
+      },
+      "additionalProperties": false
+    },
+    "providedStandard": {
+      "type": "object",
+      "required": ["id", "version", "doc"],
+      "properties": {
+        "id": { "$ref": "#/$defs/kebabId" },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+          "description": "Versão do padrão no formato MAJOR.MINOR."
+        },
+        "doc": { "$ref": "#/$defs/relativePath" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

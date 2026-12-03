@@ -1,6 +1,6 @@
 # Harness Core — Contratos de Ferramentas
 
-> **Status:** Aceita (Missão 003; [DECISIONS.md](DECISIONS.md), D-005, D-006, D-007, D-023). O padrão fica em `0.x` até ser validado pelo Engineering Harness (D-026).
+> **Status:** Aceita (Missão 003, revisado na Missão 005; [DECISIONS.md](DECISIONS.md), D-005, D-006, D-007, D-023, D-033). O padrão fica em `0.x` até cumprir o critério de D-030.
 > **Versão do padrão:** `tool-contract/0.1`
 
 ---
@@ -22,7 +22,7 @@ Este padrão define **como descrever** qualquer ferramenta ou integração para 
 
 ## 2. Manifesto
 
-Cada ferramenta ou integração tem um **manifesto** em YAML (preferido, por legibilidade) ou JSON. Ele pode ficar ao lado da ferramenta (sugestão: `tool.yaml`) ou dentro de uma entrada do catálogo. A estrutura de diretórios só será definida quando existir a primeira ferramenta (DECISIONS.md, D-017).
+Cada ferramenta ou integração tem um **manifesto** em YAML (preferido, por legibilidade) ou JSON. O template copiável é [templates/harness/tools/_tool.yaml](templates/harness/tools/_tool.yaml), e o formato é validado por [schemas/tool-contract.schema.json](schemas/tool-contract.schema.json) (seção 10). Em um Harness derivado, o manifesto fica em `harness/tools/<id>.yaml`, e o código da ferramenta, se houver, fica onde o projeto preferir ([HARNESS_STANDARD.md](HARNESS_STANDARD.md), seção 3). No Core, um diretório `tools/` só será criado com a primeira ferramenta própria (D-017, Revisão M005).
 
 ### 2.1 Campos
 
@@ -31,7 +31,7 @@ Cada ferramenta ou integração tem um **manifesto** em YAML (preferido, por leg
 | `contract` | Sim | `tool-contract/0.1` |
 | `id` | Sim | `kebab-case`, estável e único no catálogo |
 | `name` | Sim | Nome legível |
-| `version` | Sim | SemVer da ferramenta (seção 8) |
+| `version` | Sim | `kind: tool`: SemVer da ferramenta (seção 8). `kind: integration`: versão ou faixa de versões do terceiro (ex.: `">=13"`, seção 6) |
 | `kind` | Sim | `tool` (própria) \| `integration` (host ou terceiros) |
 | `provided_by` | Sim | `core` \| `functional:<nome>` \| `project:<nome>` \| `host` \| `external` |
 | `summary` | Sim | Uma frase: o que faz e quando usar |
@@ -47,6 +47,8 @@ Cada ferramenta ou integração tem um **manifesto** em YAML (preferido, por leg
 | `license` | Sim p/ `tool` e `external` | Licença SPDX + origem + avisos a preservar |
 | `owner` | Sim | Responsável pela manutenção |
 | `docs` | Não | Link para documentação detalhada |
+
+Campos fora desta tabela são rejeitados, exceto os com prefixo `x-` (extensões, D-031). O mesmo vale para operações, `interfaces`, `requirements`, `permissions` e `compatibility`.
 
 ### 2.2 Operação
 
@@ -102,7 +104,7 @@ permissions:
     spawns: false                # executa subprocessos?
     commands: []                 # se sim, quais (ou "arbitrary" — risco execute)
   network:
-    egress: none                 # none | listed | any
+    egress: none                 # none | listed (destinos em requirements.network_hosts, seção 3.1) | any
   external_effects: []           # ex.: "cria issue no GitHub", "envia e-mail"
   max_risk: read                 # o maior risco entre as operações
   requires_approval: []          # operações que SEMPRE exigem aprovação humana
@@ -353,7 +355,9 @@ compatibility:
 - **Exemplos são testes:** cada item de `examples` (entrada + saída/erro esperado) deve ser executável como teste de contrato da ferramenta.
 - **Testes verificam o mundo:** efeitos observáveis (arquivo criado, código de saída), não só a mensagem retornada.
 - **Compatibilidade declarada ≠ testada** (seção 7).
-- A validação automática dos manifestos depende de uma ferramenta proposta (`contract-lint`, CAPABILITIES.md, seção 5). Até ela existir, a revisão é manual, com este documento.
+- **Validação automática dos manifestos (D-033):** [schemas/tool-contract.schema.json](schemas/tool-contract.schema.json), com um validador existente e o comando documentado em [HARNESS_STANDARD.md](HARNESS_STANDARD.md), seção 12. Os casos de teste ficam em [schemas/fixtures/tool-contract/](schemas/fixtures/tool-contract/), e o exemplo da seção 6 está entre eles.
+- **O schema verifica:** campos obrigatórios e permitidos; `license` obrigatória para `kind: tool` e `provided_by: external`; SemVer para `kind: tool`; `input`/`output` de cada operação como JSON Schema válido; níveis de risco, tipos de evidência e códigos padrão dentro dos conjuntos fechados; `max_risk` maior ou igual ao `risk` de todas as operações; `requires_approval` não vazio quando há operação `irreversible`; credenciais só por referência (um campo com o valor do segredo é rejeitado).
+- **O schema não verifica** (revisão manual com este documento, ou o `contract-lint` se o gatilho de D-025 ocorrer): se cada operação `irreversible` aparece **pelo nome** em `requires_approval`; se o prefixo de `errors[].code` é igual ao `id`; se `mcp.tools[].operation` existe em `operations`; se os exemplos em `examples` são executáveis; se a ferramenta aplica de fato os limites declarados.
 
 ---
 

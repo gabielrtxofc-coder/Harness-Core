@@ -1,0 +1,9 @@
+# Fixture inválida. Motivo esperado: derivado (kind: functional) sem extends (D-031).
+standard: harness-standard/0.1
+id: sample-functional
+name: Sample Functional Harness
+kind: functional
+version: 0.1.0
+summary: Harness funcional de exemplo, neutro de domínio, usado só para validar o schema.
+entrypoint: AGENTS.md
+owner: sample-owner
