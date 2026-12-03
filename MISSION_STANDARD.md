@@ -1,6 +1,6 @@
 # Harness Core — Padrão de Missões
 
-> **Status:** proposta v0.1, aguardando revisão humana.
+> **Status:** Aceita (Missão 003; [DECISIONS.md](DECISIONS.md), D-008, D-013, D-020, D-026, D-027). O padrão fica em `0.x` até ser validado pelo Engineering Harness (D-026).
 > **Versão do padrão:** `mission-standard/0.1`
 
 ---
@@ -23,7 +23,10 @@ Uma **missão** é a unidade de trabalho entregue a um agente. Este padrão serv
 ## 2. Formato
 
 - Um arquivo **Markdown** com **front matter YAML** opcional. Uma missão também pode ser colada direto no chat, desde que tenha as seções obrigatórias.
-- **Nome sugerido:** `mission-NNN-slug.md` (exemplo: `mission-002-core-architecture.md`). O local de armazenamento é do Project Harness (questão aberta Q-05 em [DECISIONS.md](DECISIONS.md)).
+- **Onde guardar (D-020):** nos repositórios dos projetos, as missões persistidas ficam em `harness/missions/` e os relatórios e evidências em `harness/reports/`.
+- **Nomes:** `MISSION-NNN-slug.md` para a missão (ex.: `MISSION-004-fix-login-timeout.md`), `MISSION-NNN-slug-report.md` para o relatório e `harness/reports/MISSION-NNN-slug/` para evidências volumosas. `NNN` é sequencial por projeto.
+- **Quando persistir:** só trabalhos que justifiquem **persistência, auditoria ou continuidade** (por exemplo, missões longas, reutilizáveis, com decisões relevantes ou que outra pessoa/agente vá retomar). Tarefas cotidianas não precisam de registro.
+- O Core fornece o padrão; cada projeto mantém seus próprios registros.
 - **Idioma:** o da equipe. Os identificadores de campo do front matter ficam em inglês.
 
 ### 2.1 Campos

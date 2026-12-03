@@ -1,6 +1,6 @@
 # Harness Core — Contratos de Ferramentas
 
-> **Status:** proposta v0.1, aguardando revisão humana.
+> **Status:** Aceita (Missão 003; [DECISIONS.md](DECISIONS.md), D-005, D-006, D-007, D-023). O padrão fica em `0.x` até ser validado pelo Engineering Harness (D-026).
 > **Versão do padrão:** `tool-contract/0.1`
 
 ---
@@ -22,7 +22,7 @@ Este padrão define **como descrever** qualquer ferramenta ou integração para 
 
 ## 2. Manifesto
 
-Cada ferramenta ou integração tem um **manifesto** em YAML (preferido, por legibilidade) ou JSON. Ele pode ficar ao lado da ferramenta (sugestão: `tool.yaml`) ou dentro de uma entrada do catálogo. A estrutura de diretórios só será definida quando existir a primeira ferramenta (DECISIONS.md, D-011).
+Cada ferramenta ou integração tem um **manifesto** em YAML (preferido, por legibilidade) ou JSON. Ele pode ficar ao lado da ferramenta (sugestão: `tool.yaml`) ou dentro de uma entrada do catálogo. A estrutura de diretórios só será definida quando existir a primeira ferramenta (DECISIONS.md, D-017).
 
 ### 2.1 Campos
 
@@ -344,7 +344,7 @@ compatibility:
 | Fail-closed | Na dúvida sobre permissão ou aprovação, retornar `APPROVAL_REQUIRED`/`PERMISSION_DENIED`, nunca executar |
 | Simulação | `--dry-run` em operações com efeitos relevantes |
 | Mínimo privilégio | Pedir só as permissões necessárias. Separar operações de leitura das de escrita |
-| Licença | Dependências compatíveis, registradas em `license`, avisos preservados |
+| Licença | Ferramenta própria em MIT por padrão; dependências conforme a política D-023 (permissivas livres; copyleft forte/proprietárias só com aprovação do proprietário), registradas em `license`, avisos preservados |
 
 ---
 

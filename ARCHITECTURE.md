@@ -1,8 +1,8 @@
 # Harness Core — Arquitetura
 
-> **Status:** proposta v0.1, aguardando revisão humana.
+> **Status:** Aceita (Missão 003; ver [DECISIONS.md](DECISIONS.md), D-001 a D-028). Os padrões continuam em `0.x` até serem validados pelo Engineering Harness (D-026).
 > **Escopo:** este documento só especifica. Não há implementação associada.
-> **Documentos relacionados:** [CAPABILITIES.md](CAPABILITIES.md) · [MISSION_STANDARD.md](MISSION_STANDARD.md) · [TOOL_CONTRACTS.md](TOOL_CONTRACTS.md) · [DECISIONS.md](DECISIONS.md)
+> **Ponto de entrada para agentes:** [AGENTS.md](AGENTS.md) · **Documentos relacionados:** [CAPABILITIES.md](CAPABILITIES.md) · [MISSION_STANDARD.md](MISSION_STANDARD.md) · [TOOL_CONTRACTS.md](TOOL_CONTRACTS.md) · [DECISIONS.md](DECISIONS.md)
 
 ---
 
@@ -13,7 +13,8 @@ O Harness Core é uma **fundação de capacidades para agentes de IA**: uma caix
 1. **Padrões:** como estruturar uma missão ([MISSION_STANDARD.md](MISSION_STANDARD.md)) e como descrever uma ferramenta ([TOOL_CONTRACTS.md](TOOL_CONTRACTS.md)).
 2. **Catálogo:** quais capacidades existem, para que servem, o que exigem e onde funcionam ([CAPABILITIES.md](CAPABILITIES.md)).
 3. **Orientações:** diretrizes de segurança, qualidade e evidência, proporcionais ao risco (seção 6).
-4. **Ferramentas opcionais:** programas independentes, em qualquer linguagem, criados **só quando o ambiente hospedeiro não oferece** a capacidade necessária (seção 5).
+4. **Ponto de entrada:** [AGENTS.md](AGENTS.md), um índice operacional curto para qualquer agente compatível (D-018).
+5. **Ferramentas opcionais:** programas independentes, em qualquer linguagem, criados **só quando o ambiente hospedeiro não oferece** a capacidade necessária (seção 5).
 
 **Resumo:** o Core é feito sobretudo de **documentos e contratos legíveis por humanos e agentes**. Código só existe nas ferramentas opcionais, e cada uma é justificada individualmente.
 
@@ -147,7 +148,9 @@ Este vocabulário é compartilhado por missões e por contratos de ferramenta:
 | `write-local` | Altera arquivos/estado dentro do workspace da missão | Livre se a missão permite; reversível via controle de versão |
 | `execute` | Executa código/comandos | Conforme o sandbox/permissão do host; declarar comandos relevantes no relatório |
 | `external` | Efeito fora do workspace: rede com escrita, APIs, mensagens, push, deploy | Só se a missão autoriza explicitamente; caso contrário, pedir aprovação |
-| `irreversible` | Destrutivo, financeiro, produção, dados de terceiros, credenciais | Sempre exige aprovação humana explícita, mesmo quando a missão a menciona de forma genérica |
+| `irreversible` | Destrutivo, financeiro, produção, dados de terceiros, credenciais; **qualquer transferência, publicação ou exposição de dados pessoais, sensíveis, confidenciais ou credenciais para fora do limite autorizado** (D-027) | Sempre exige aprovação humana explícita, mesmo quando a missão a menciona de forma genérica |
+
+> **Dados sensíveis (D-027):** ler esses dados dentro do escopo segue o nível normal da ação, mas eles nunca são copiados para relatórios, evidências ou logs, e devem ser mascarados.
 
 ### 6.2 Regras de aplicação
 - **Controle técnico vence controle textual.** Quando o host oferece sandbox, modo somente leitura ou aprovação, *use-os*. As orientações do Core complementam o host, não o substituem.
@@ -170,7 +173,7 @@ Este vocabulário é compartilhado por missões e por contratos de ferramenta:
 | Não depender de um modelo | O Core não chama modelos; só entrega documentos e contratos |
 | Não exigir um runtime | Os artefatos nativos são Markdown, YAML e JSON Schema, legíveis sem instalar nada |
 | Não exigir Node/TS ou outra linguagem | Cada ferramenta opcional escolhe sua linguagem. A interoperabilidade é por interface (CLI/JSON, MCP, HTTP), não por biblioteca |
-| Funcionar em Arena, Codex, Claude Code, etc. | Entrada por arquivo de instruções (convenção `AGENTS.md` e equivalentes; questão aberta Q-02) + Host Capability Check + ferramentas expostas por MCP/CLI, que esses hosts já suportam |
+| Funcionar em Arena, Codex, Claude Code, etc. | Entrada por arquivo de instruções ([AGENTS.md](AGENTS.md), D-018; hosts que usam outro arquivo, como o `CLAUDE.md`, podem apontar para ele) + Host Capability Check + ferramentas expostas por MCP/CLI, que esses hosts já suportam |
 | Aproveitar o que o host já tem | Host Capability Check (seção 8): o agente mapeia as capacidades do host antes de recorrer a ferramentas do Core |
 
 ## 8. Host Capability Check (descoberta de capacidades)
@@ -211,6 +214,14 @@ flowchart LR
 | **Aria → Core** | Consome os padrões e contratos (as missões e ferramentas da Aria seguem o mesmo vocabulário) e pode ter infraestrutura própria: execução, memória, coordenação, workflows, gestão de agentes. **Nada disso volta para o Core** só porque a Aria precisa. Uma peça da Aria só desce para o Core se passar nos critérios da seção 4.2 e for útil sem a infraestrutura da Aria. |
 | **Compartilhamento** | Uma ferramenta criada em um Functional Harness pode ser promovida a ferramenta opcional do Core se se mostrar útil a outros Harnesses (registrado em DECISIONS.md). |
 
+### 9.1 Próximo Harness: Engineering Harness
+O **Engineering Harness** (desenvolvimento, debugging, testes, revisão de código, investigação de problemas) é o primeiro Functional Harness e o próximo projeto recomendado (D-019). Ele será construído em missão e repositório próprios e servirá como **validação real** do Core. Os critérios de validação estão em D-019. As lacunas encontradas voltam ao Core como decisões novas (D-026).
+
+### 9.2 Onde cada camada guarda seus registros
+- **Core:** documentos normativos na raiz; pesquisa histórica em `research/` (não normativa).
+- **Projetos:** missões persistidas em `harness/missions/` e relatórios/evidências em `harness/reports/`, só para trabalhos que justifiquem persistência, auditoria ou continuidade (D-020, [MISSION_STANDARD.md](MISSION_STANDARD.md), seção 2).
+- **Consumo do Core:** por referência versionada (URL + tag/commit + versão do padrão). Cópia ou submodule são opcionais (D-024).
+
 ## 10. Matriz dos 12 componentes (reavaliação)
 
 Categorias: **Core** · **Agent Host** · **Optional Tool** · **Functional Harness** · **Project Harness** · **Aria**.
@@ -222,12 +233,12 @@ Formato: a categoria **principal** aparece em negrito; as responsabilidades comp
 | 2 | **Context Management** | **Agent Host** | **Host/agente:** janela de contexto, compactação, sessão. **Core:** padrão de *pacote de contexto da missão* (o que a missão deve trazer: objetivo, escopo, fontes, referências). **Project:** o conteúdo do contexto. **Aria:** motor de contexto próprio, se necessário. | Todos os hosts-alvo já gerenciam contexto. Reconstruir isso duplicaria o host. O ganho real do Core está em entregar à missão um contexto *bem estruturado*. Na Fase 1, a compactação do DeepSeek se mostrou uma infraestrutura pesada e acoplada ao loop. |
 | 3 | **Tool Registry** | **Core** (catálogo descritivo) + **Agent Host** (exposição) | **Core:** Capability Catalog + contratos de ferramenta (documentos/manifestos). **Host:** registrar e expor de fato as ferramentas (config MCP, permissões de CLI). **Functional/Project:** suas entradas de catálogo. **Aria:** registro dinâmico em runtime, se precisar. | Um registro *em tempo de execução* exige um runtime, que o Core não tem. Um catálogo *descritivo* resolve o problema real (saber o que existe e como usar) e é portável. |
 | 4 | **Permission Management** | **Agent Host** | **Host:** aplicação técnica (sandbox, modos, permissões). **Core:** vocabulário de risco, declaração de permissões na missão e no manifesto de ferramenta, regra "mais restritivo vence", fail-closed. **Optional Tool:** limites aplicados dentro de cada ferramenta própria, ou um executor confinado se o host não tiver sandbox. **Aria:** motor de políticas próprio. | Os hosts-alvo já têm mecanismos de permissão. O Core define *o que* é permitido em linguagem comum; quem *impõe* é o host ou a própria ferramenta. |
-| 5 | **Task Management** | **Agent Host** / agente | **Agente/host:** planejamento, todo, progresso dentro da sessão. **Core:** estados da missão e formato do relatório (Mission Standard). **Project:** onde guardar missões e relatórios. **Aria:** gerenciador de tarefas/fila. | Planejar é papel do agente (princípio central). O Core só padroniza o *contrato* da missão e a prestação de contas, sem orquestrador. |
+| 5 | **Task Management** | **Agent Host** / agente | **Agente/host:** planejamento, todo, progresso dentro da sessão. **Core:** estados da missão e formato do relatório (Mission Standard). **Project:** guarda missões e relatórios persistidos em `harness/missions/` e `harness/reports/` (D-020). **Aria:** gerenciador de tarefas/fila. | Planejar é papel do agente (princípio central). O Core só padroniza o *contrato* da missão e a prestação de contas, sem orquestrador. |
 | 6 | **Execution Environment** | **Agent Host** | **Host:** terminal, processos, arquivos, sandbox. **Core:** campo `requirements` nos contratos (runtime, SO, rede, permissões). **Optional Tool:** executor confinado/ambiente específico se o host não tiver. **Aria:** infraestrutura de execução própria. | Todo host-alvo executa comandos. O Core não deve ter terminal próprio (restrição da missão). |
 | 7 | **Workflow Management** | **Functional Harness** | **Functional:** playbooks de domínio (ex.: implementar → testar → revisar → PR), como documentos. **Core:** suporte a fases e *gates* de aprovação no Mission Standard. **Aria:** orquestrador de workflows. **Agente:** decide a execução dentro de cada fase. | Workflows são de domínio por natureza. Um motor de workflow no Core violaria o princípio central e a simplicidade. |
 | 8 | **Validation System** | **Core** (padrão) + Functional + Project | **Core:** critérios de aceitação verificáveis, padrão de evidência, "verify the world". **Functional:** validadores de domínio (testes, lint, checagem de citações). **Project:** verificações específicas (comandos de teste do repositório). **Optional Tool:** validadores reutilizáveis (ex.: validar manifesto/missão). | A verificação objetiva é universal e define a qualidade de qualquer Harness. Os validadores concretos são de domínio/projeto. |
 | 9 | **Error Recovery** | **Agente** (raciocínio) + **Core** (contrato) | **Agente:** diagnosticar e decidir como corrigir. **Core:** envelope de erro padronizado nas ferramentas (`code`, `retryable`, `retry_after`, detalhes) + orientação de recuperação e escalonamento no Mission Standard. **Host:** novas tentativas de rede/modelo. **Aria:** recuperação automática e retomada. | Recuperar exige julgamento (papel do agente). O que o Core pode fazer é tornar os erros *legíveis e acionáveis* por contrato, como o `LlmFailure` normalizado visto na Fase 1. |
-| 10 | **Persistent Memory** | **Project Harness** | **Project:** artefatos duráveis versionados (missões, relatórios, decisões) no próprio repositório. **Host:** memória/sessão do ambiente. **Core:** convenção de quais artefatos são duráveis e como referenciá-los. **Aria:** sistema de memória próprio. | Arquivos versionados no repositório oferecem persistência auditável sem banco nem sistema novo. Memória semântica sofisticada é escopo da Aria. |
+| 10 | **Persistent Memory** | **Project Harness** | **Project:** artefatos duráveis versionados (missões, relatórios, decisões) no próprio repositório, em `harness/` (D-020). **Host:** memória/sessão do ambiente. **Core:** convenção de quais artefatos são duráveis e como referenciá-los. **Aria:** sistema de memória próprio. | Arquivos versionados no repositório oferecem persistência auditável sem banco nem sistema novo. Memória semântica sofisticada é escopo da Aria. |
 | 11 | **Logging & Observability** | **Core** (padrão de evidência) + **Agent Host** | **Core:** relatório de missão com evidências, campo `evidence` nos resultados de ferramentas, registro de decisões. **Host:** logs da sessão. **Optional Tool:** diário de missão (*journal*) se o host não preservar o histórico. **Aria:** telemetria/OTel. | O essencial é que outra pessoa ou agente entenda *o que aconteceu e por quê*. Um relatório padronizado com evidências entrega isso sem infraestrutura. |
 | 12 | **Human Approval** | **Agent Host** | **Host:** mecanismo de aprovação (diálogo, confirmação). **Core:** quais ações exigem aprovação (níveis de risco), *gates* na missão, regra fail-closed, formato do pedido de aprovação. **Aria:** sistema de aprovação próprio. | Os hosts-alvo já pedem confirmação ao usuário. Construir outro sistema duplicaria o host. O Core define *quando* pedir e *como* registrar. |
 
@@ -244,7 +255,8 @@ Formato: a categoria **principal** aparece em negrito; as responsabilidades comp
 | Primeira ferramenta opcional | Houver uma lacuna demonstrada em pelo menos uma missão real e o host não oferecer alternativa |
 | Perfis por host no catálogo | O mesmo mapeamento for repetido em 2+ missões no mesmo host |
 | Mecanismo de plugins/registro dinâmico | Houver 5+ ferramentas e a integração manual (config MCP/CLI) virar gargalo comprovado |
-| Diretório de ferramentas/estrutura de pastas | Existir a primeira ferramenta para colocar nele |
+| Diretório de ferramentas/estrutura de pastas (`tools/`, `schemas/`) | Existir a primeira ferramenta ou o primeiro consumidor automático (D-017) |
+| Versão `1.0` dos padrões | Validação em pelo menos 3 missões reais do Engineering Harness (D-026) |
 
 ## 12. Glossário mínimo
 

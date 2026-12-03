@@ -1,6 +1,6 @@
 # Harness Core — Catálogo de Capacidades
 
-> **Status:** proposta v0.1, aguardando revisão humana.
+> **Status:** Aceita (Missão 003; [DECISIONS.md](DECISIONS.md), D-004, D-011, D-012, D-025). O status de cada capacidade está nas tabelas.
 > Este catálogo é **descritivo**: diz o que existe, para que serve, como usar, o que exige e onde funciona. Não é um registro em tempo de execução (ver [ARCHITECTURE.md](ARCHITECTURE.md), seção 10, item 3).
 
 ---
@@ -74,6 +74,7 @@ Os recursos dos hosts mudam com frequência. A tabela abaixo serve de ponto de p
 | `guidelines` | Orientações de segurança, qualidade e evidência | Comportamento seguro e verificável, proporcional ao risco | ARCHITECTURE.md, seção 6 | — | Universal | `especificada` |
 | `host-capability-check` | Verificação de capacidades do host | Aproveitar o host e evitar duplicação | Seção 2 deste catálogo | Ambiente → mapa de capacidades (no relatório) | Universal | `especificada` |
 | `capability-catalog` | Este catálogo | Saber o que existe e como usar | Este documento | — | Universal | `disponível` |
+| `agents-entrypoint` | Ponto de entrada para agentes | Explicar o Core e indicar onde está cada coisa | Ler [AGENTS.md](AGENTS.md) | — | Agentes que leem `AGENTS.md` (ou que são apontados para ele) | `disponível` |
 | `decision-log` | Registro de decisões | Preservar o *porquê* entre sessões e agentes | [DECISIONS.md](DECISIONS.md) | Decisão → entrada D-NNN | Universal | `disponível` |
 
 ---
@@ -95,13 +96,13 @@ Correspondem aos IDs `host.*` da seção 2. A forma de usar depende de cada host
 | **Biblioteca** | Só quando o consumidor é código na mesma linguagem | `interfaces.library` (seção 4.4) | Menos portável. Evitar como interface única |
 
 ### 4.3 Catálogo inicial de integrações externas
-**Vazio por decisão** (DECISIONS.md, D-011). As entradas só serão adicionadas quando uma missão real precisar delas. Cada entrada nova segue o modelo da seção 6.
+**Vazio por decisão** (DECISIONS.md, D-011 e D-025). As entradas só serão adicionadas quando uma missão real precisar delas. Cada entrada nova segue o modelo da seção 6.
 
 ---
 
 ## 5. Ferramentas opcionais (candidatas)
 
-Nenhuma ferramenta será construída nesta fase. A lista abaixo registra as candidatas **já avaliadas pelos critérios de simplicidade** para que decisões futuras não precisem repetir a análise.
+Nenhuma ferramenta será construída antes de uma missão real demonstrar a lacuna (D-025). Ordem das candidatas: `contract-lint` (primeira) → `mission-journal`/`evidence-capture` → `host-probe`/`confined-exec` → navegador. Toda dependência de uma ferramenta segue a política de licenças D-023. A lista abaixo registra as candidatas **já avaliadas pelos critérios de simplicidade** para que decisões futuras não precisem repetir a análise.
 
 | ID | Problema que resolve | Por que o host/agente não resolve | Por que no Core | Alternativa mais simples | Custo | Gatilho para construir | Status |
 |---|---|---|---|---|---|---|---|
