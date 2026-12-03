@@ -1,0 +1,19 @@
+# Template: manifesto de um Harness derivado (harness-standard/0.1).
+# Copie para harness/harness.yaml no repositório do Harness e substitua todos os marcadores "<…>".
+# Referência: HARNESS_STANDARD.md, seção 5. Schema: schemas/harness.schema.json.
+# Este manifesto identifica o Harness e sua origem. Não liste aqui procedimentos, ferramentas ou regras.
+
+standard: harness-standard/0.1
+id: "<id-em-kebab-case>"
+name: "<Nome legível do Harness>"
+kind: "<functional | project>"
+version: "<MAJOR.MINOR.PATCH, ex.: 0.1.0>"
+summary: "<Propósito e área de atuação, em uma frase>"
+entrypoint: AGENTS.md
+extends:
+  id: "<id do Harness pai, ex.: harness-core>"
+  source: "<URL https do repositório do pai>"
+  ref: "<tag vMAJOR.MINOR.PATCH ou hash de commit; nunca uma branch>"
+  standards: ["<padrao>/<MAJOR.MINOR>"]   # opcional: versões dos padrões do pai efetivamente usadas
+owner: "<responsável pela manutenção>"
+# Campos de extensão, se necessários, usam o prefixo x- (ex.: x-<nome>: "<valor>").

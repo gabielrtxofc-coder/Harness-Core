@@ -1,0 +1,34 @@
+# Fixture válida: exemplo de integração de TOOL_CONTRACTS.md, seção 6, copiado literalmente.
+contract: tool-contract/0.1
+id: ripgrep
+name: ripgrep (rg)
+version: ">=13"
+kind: integration
+provided_by: external
+summary: Busca textual rápida em árvores de arquivos; preferir a grep recursivo.
+operations:
+  - name: search
+    summary: Buscar padrão regex em arquivos.
+    risk: read
+    idempotent: true
+    input:
+      type: object
+      required: [pattern]
+      properties:
+        pattern: { type: string }
+        path: { type: string, default: "." }
+    output: { description: "Linhas no formato arquivo:linha:texto; '--json' para saída estruturada do próprio rg" }
+interfaces:
+  cli: { command: rg, invocation: "rg --line-number <pattern> <path>", output: text }
+requirements:
+  runtime: [{ name: rg }]
+  host_capabilities: [host.shell]
+  network: none
+permissions:
+  filesystem: { read: ["${workspace}/**"], write: [] }
+  process: { spawns: false }
+  network: { egress: none }
+  max_risk: read
+compatibility: { hosts: [any-with-shell], os: [linux, macos, windows] }
+license: { spdx: "MIT OR Unlicense", origin: "https://github.com/BurntSushi/ripgrep" }
+owner: core

@@ -1,0 +1,14 @@
+# Fixture válida: kind: project, pai = Harness funcional fixado por commit, com campo de extensão x-.
+standard: harness-standard/0.1
+id: sample-project
+name: Sample Project Harness
+kind: project
+version: 1.2.0-rc.1
+summary: Harness de projeto de exemplo, neutro de domínio, usado só para validar o schema.
+entrypoint: docs/AGENTS.md
+extends:
+  id: sample-functional
+  source: https://example.org/sample-functional
+  ref: 4f2a9c1
+owner: sample-owner
+x-sample-note: extensões usam o prefixo x-

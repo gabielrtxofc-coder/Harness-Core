@@ -1,0 +1,23 @@
+# Manifesto do Harness Core (harness-standard/0.1; D-031, D-035).
+# Raiz da hierarquia: kind core, sem extends. Declara os padrões que fornece, com versão.
+# Este arquivo faz parte do histórico e da identidade do próprio Core e não é herdado.
+# Derivados partem de templates/harness/harness.yaml (D-034).
+
+standard: harness-standard/0.1
+id: harness-core
+name: Harness Core
+kind: core
+version: 0.1.0
+summary: Fundação universal, agnóstica de agente e de domínio, para criar Harnesses especializados sem reinventar os fundamentos.
+entrypoint: AGENTS.md
+provides:
+  - id: harness-standard
+    version: "0.1"
+    doc: HARNESS_STANDARD.md
+  - id: mission-standard
+    version: "0.2"
+    doc: MISSION_STANDARD.md
+  - id: tool-contract
+    version: "0.1"
+    doc: TOOL_CONTRACTS.md
+owner: gabielrtxofc-coder
