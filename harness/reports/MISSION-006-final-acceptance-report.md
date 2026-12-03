@@ -1,6 +1,6 @@
 # Relatório — MISSION-006 — Aceitação final da Fase 3 e publicação no GitHub
 
-**Missão:** [MISSION-006](../missions/MISSION-006-final-acceptance.md) · **Padrão:** mission-standard/0.2 · **Estado final:** ver Registro de publicação (o estado passa a `accepted` no commit de registro, depois de verificado o push)
+**Missão:** [MISSION-006](../missions/MISSION-006-final-acceptance.md) · **Padrão:** mission-standard/0.2 · **Estado final:** accepted
 
 **Onde está cada entregável pedido:**
 
@@ -67,7 +67,7 @@ A Fase 3 (Fundação universal do Harness Core) está **aprovada** dentro do seu
 | AC-3 | ✅ | Limitações conhecidas |
 | AC-4 | ✅ | A01–A08 |
 | AC-5 | ✅ | S01–S05 |
-| AC-6 | Marcado no commit de registro | Registro de publicação |
+| AC-6 | ✅ | Registro de publicação: local, remoto e head do PR em `f734ee80dbc5` antes do commit de registro; clone limpo com árvore idêntica |
 
 ### Verificações executadas
 
@@ -199,17 +199,35 @@ Auditoria individual. "Bloqueia?" se refere à aprovação da Fase 3.
 
 ## Registro de publicação
 
-Preenchido pelo commit de registro, que vem logo depois do commit da fundação.
+| Item | Valor |
+|---|---|
+| Versão do Core | `0.1.0` (`harness/harness.yaml`), com `harness-standard/0.1`, `mission-standard/0.2` e `tool-contract/0.1` |
+| **Commit da fundação** (aprovado no gate G-C) | **`f734ee80dbc5b07210ff17324132cc060c67124f`** |
+| Árvore Git do commit | `1dce63931300cd843f36f6a9d52ecbadad63baf1` |
+| Pai | `15ea02539f81b42e8cf4dd4d187f6fbf3a4ee39c` (Missão 003) |
+| Branch | `arena/cc135c7b-harness-core`: https://github.com/gabielrtxofc-coder/Harness-Core/tree/arena/cc135c7b-harness-core |
+| Commit no GitHub | https://github.com/gabielrtxofc-coder/Harness-Core/commit/f734ee80dbc5b07210ff17324132cc060c67124f |
+| Pull Request | #1, aberto para revisão, sem merge: https://github.com/gabielrtxofc-coder/Harness-Core/pull/1 |
+| Tag | Nenhuma (sem autorização). Até haver tag, derivados usam `extends.ref: f734ee80dbc5b07210ff17324132cc060c67124f` |
 
-- **Versão do Core:** `0.1.0` (`harness/harness.yaml`), com `harness-standard/0.1`, `mission-standard/0.2` e `tool-contract/0.1`. Sem tag.
-- **Commit da fundação:** registrado no commit seguinte.
-- **Como encontrar sem este registro:** `git log -1 --format=%H -- harness/harness.yaml` na branch, enquanto o manifesto não mudar.
+**Verificação do push:**
+- Push fast-forward `15ea025..f734ee8`, sem force.
+- Antes deste commit de registro, `git rev-parse HEAD`, `origin/arena/cc135c7b-harness-core`, `git ls-remote` e o `headRefOid` do PR #1 eram iguais a `f734ee80dbc5b07210ff17324132cc060c67124f`.
+- `main` continua em `1d24c34`; nenhuma tag remota.
+
+**Clone limpo** (o mais próximo possível de outra sessão):
+- `git clone --branch arena/cc135c7b-harness-core` do GitHub, com HEAD `f734ee80dbc5` e árvore idêntica à local.
+- `check-jsonschema` 0.40.0 instalado do zero num venv novo, pela instrução do HARNESS_STANDARD §12.
+- O comando §12, extraído do documento clonado, saiu com exit 0.
+- Mesmo sandbox, mas sem nada da working tree original.
+
+**Este commit de registro** vem logo depois do commit da fundação. Ele altera só este relatório (registro, AC-6, estado final e continuidade) e a MISSION-006 (`accepted`, AC-6), sem mudar padrões, schemas ou templates. Depois do push dele, o HEAD da branch é o commit de registro, e o commit da fundação continua sendo a referência fixa do Core `0.1.0`.
 
 ## Estado de continuidade
 
-- **Onde parou:** Fase 3 aprovada; publicação em andamento, concluída pelo commit de registro.
+- **Onde parou:** Fase 3 aprovada e publicada. Fundação em `f734ee80dbc5b07210ff17324132cc060c67124f`, PR #1 aberto.
 - **Pendente:** nada bloqueante.
-- **Não integrado:** a branch `arena/cc135c7b-harness-core` não está integrada à `main`; merge só por revisão humana do PR.
+- **Não integrado:** a branch `arena/cc135c7b-harness-core` não está integrada à `main` (PR #1 aberto); merge só por revisão humana. Nenhuma tag. Working tree limpa depois do commit de registro.
 - **Como retomar:**
   1. Clonar o repositório e usar a branch (ou a `main`, depois do merge).
   2. Ler o `AGENTS.md`.

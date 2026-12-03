@@ -2,7 +2,7 @@
 id: MISSION-006
 title: Aceitação final da Fase 3 e publicação no GitHub
 standard: mission-standard/0.2
-status: in-progress
+status: accepted
 harness: [harness-core]
 depends_on: [MISSION-005]
 ---
@@ -56,7 +56,7 @@ Harness Core aprovado, versionado e publicado no GitHub, identificável por um c
 - [x] AC-3 — L-1 a L-7 classificadas em descrição, impacto, bloqueio, adiamento e decisão futura. **Evidência:** relatório.
 - [x] AC-4 — Integridade arquitetural confirmada contra as decisões. **Evidência:** `command`.
 - [x] AC-5 — Auditoria de segurança dos artefatos concluída, sem segredos. **Evidência:** `command`.
-- [ ] AC-6 — Commit publicado na branch atual e estado remoto igual ao commit aprovado. **Evidência:** `command` (hashes local e remoto) e o registro de publicação.
+- [x] AC-6 — Commit publicado na branch atual e estado remoto igual ao commit aprovado. **Evidência:** `command` (hashes local e remoto) e o registro de publicação — fundação `f734ee80dbc5` igual no local, no remoto e no PR #1; clone limpo com árvore idêntica.
 
 ## 10. Gates
 - G-C — Os 8 critérios do gate (ACs da MISSION-005 com evidência, nenhum bloqueador, limitações classificadas, integridade, segurança, relatório fiel, repositório consistente, autorização de Git) → publicação.
